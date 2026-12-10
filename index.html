@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSMOS EXPLORER 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loading" class="loading-screen">
+    <div class="loader"></div>
+    <h2>KOINOT YUKLANMOQDA...</h2>
+    <p>Sayyoralar tizimi tayyorlanmoqda</p>
+  </div>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">✦</span>
+        <div>
+          <h1>COSMOS <span>EXPLORER</span></h1>
+          <small>3D SPACE SIMULATOR</small>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="live-indicator"><i></i> LIVE SIMULATION</div>
+        <button id="resetCamera" class="icon-button" title="Kamerani tiklash">⌖</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="scene-area">
+        <div id="space"></div>
+
+        <div class="scene-heading">
+          <span class="eyebrow">INTERACTIVE UNIVERSE</span>
+          <h2>Quyosh tizimi</h2>
+          <p>Sayyorani tanlang va koinotni o‘rganing.</p>
+        </div>
+
+        <div class="scene-hint">
+          <span>🖱️ Sichqoncha: aylantirish</span>
+          <span>Scroll: yaqinlashtirish</span>
+          <span>Sayyorani bosish: ma’lumot</span>
+        </div>
+
+        <div class="scene-controls">
+          <button id="playBtn" class="control-button">Ⅱ To‘xtatish</button>
+
+          <div class="speed-control">
+            <label for="speedRange">TEZLIK <strong id="speedValue">1.0x</strong></label>
+            <input id="speedRange" type="range" min="0" max="5" step="0.1" value="1">
+          </div>
+
+          <button id="orbitBtn" class="control-button active">Orbitalar: ON</button>
+          <button id="labelsBtn" class="control-button active">Nomlar: ON</button>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel search-panel">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">EXPLORER</span>
+              <h3>Koinot qidiruvi</h3>
+            </div>
+            <span class="search-icon">⌕</span>
+          </div>
+
+          <input id="searchInput" type="text" placeholder="Sayyorani qidiring...">
+          <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <div class="panel object-panel">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">CELESTIAL BODY</span>
+              <h3 id="objectName">Quyosh</h3>
+            </div>
+            <span id="objectSymbol" class="object-symbol">☀</span>
+          </div>
+
+          <p id="objectDescription" class="object-description">
+            Quyosh tizimining markazidagi yulduz.
+          </p>
+
+          <div class="object-stats">
+            <div class="stat">
+              <span>Turi</span>
+              <strong id="objectType">Yulduz</strong>
+            </div>
+            <div class="stat">
+              <span>Diametri</span>
+              <strong id="objectDiameter">1 392 700 km</strong>
+            </div>
+            <div class="stat">
+              <span>Quyoshdan masofa</span>
+              <strong id="objectDistance">0 km</strong>
+            </div>
+            <div class="stat">
+              <span>Orbital davri</span>
+              <strong id="objectPeriod">—</strong>
+            </div>
+            <div class="stat">
+              <span>Orbital tezligi</span>
+              <strong id="objectVelocity">—</strong>
+            </div>
+            <div class="stat">
+              <span>Yo‘ldoshlari</span>
+              <strong id="objectMoons">—</strong>
+            </div>
+          </div>
+
+          <button id="focusBtn" class="focus-button">⌖ Ushbu obyektga qarash</button>
+        </div>
+
+        <div class="panel planets-panel">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">SOLAR SYSTEM</span>
+              <h3>Sayyoralar</h3>
+            </div>
+            <span class="count">8 TA</span>
+          </div>
+          <div id="planetList" class="planet-list"></div>
+        </div>
+
+        <div class="panel info-panel">
+          <span class="eyebrow">BOSHQARUV</span>
+          <h3>3D kamera</h3>
+          <p>Chap tugma bilan aylantiring, sichqoncha g‘ildiragi bilan yaqinlashing. O‘ng tugma bilan sahnani suring.</p>
+          <button id="zoomOutBtn" class="control-button">− Uzoqlashtirish</button>
+          <button id="zoomInBtn" class="control-button">＋ Yaqinlashtirish</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>© 2026 COSMOS EXPLORER</span>
+      <span>3D SOLAR SYSTEM SIMULATION</span>
+      <span>HTML · CSS · JAVASCRIPT · THREE.JS</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
